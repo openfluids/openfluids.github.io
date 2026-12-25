@@ -12,7 +12,8 @@
 
 ## Proven
 
-- Built by the machine-made site generator. The page is set in machine-made Weft and machine-made Sans, files in `docs/fonts/` with their licences; it loads no other font and makes no external request.
+- Static page with no build step. The fonts are files in `docs/fonts/` with their licences; the page loads no other font and makes no external request.
+- Without WebGL, still images replace the moving scenes.
 
 ## Open risks
 
