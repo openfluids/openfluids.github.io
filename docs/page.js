@@ -10,7 +10,7 @@ function holes(c,n,at=-1){const x=c.getContext('2d'),W=n.length*6,H=12*4;if(c.wi
 function route(){const d=!!$('demos')&&location.hash=='#demos';if($('demos'))$('demos').hidden=!d;$('home').hidden=d;document.querySelectorAll('nav a[href^="#"]').forEach(a=>(a.hash=='#demos')==d?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const R=(()=>{try{return makeRenderer()}catch(e){console.error(e);return null}})();
-if(!R){document.body.classList.add('no');for(const c of cards){const im=new Image;im.src='img/'+c.n+'.jpg';im.alt='';im.className='o';im.style.cssText='display:block;width:100%;aspect-ratio:16/11;object-fit:contain;mix-blend-mode:screen';c.o.replaceWith(im)}}
+if(!R){document.body.classList.add('no');for(const c of cards){const im=new Image;im.src='img/'+c.n+'.jpg';im.alt='';im.className='o';im.style.cssText='object-fit:contain;mix-blend-mode:screen';c.o.replaceWith(im)}}
 else Promise.race([Promise.all([document.fonts.load('600 40px Weft'),document.fonts.load('700 90px Sans')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>start());
 function start(){
  const made={},cv=$('loom'),cx=cv.getContext('2d',{alpha:false});let hero_,key,C;let W=0,H=0,dpr=1,mx=0,my=0,ex=0,ey=0,q=1,last=performance.now(),dirty=1,fr=0,slow=0,rr=0,clock=0,lock=0,was=0,avg=.03;
@@ -41,7 +41,7 @@ function start(){
    if($('run').getBoundingClientRect().bottom>0&&W){if(!still||dirty){if(!still)hero_.step(dt);hero();dirty=0}
     /* drop resolution once or twice on slow devices */
     /* a phone that saves battery shows 30 frames whatever we draw: if less detail brings nothing, put it back */
-    if(!lock&&raw>.022&&raw<.4){avg+=(raw-avg)*.1;if(++slow>40){slow=0;if(was&&avg>was*.85){lock=1;q=Math.min(1,q/.75);size()}else if(q>.5){was=avg;if(hero_.ns>1)hero_.ns=1;else q*=.75;size()}}}else if(slow>0)slow-=.5}
+    if(!lock&&raw>.022&&raw<.4){avg+=(raw-avg)*.1;if(++slow>40){slow=0;if(was&&avg>was*.85){lock=1;q=Math.min(1,q/.75);size()}else if(q>.5){was=avg;q*=.75;size()}}}else if(slow>0)slow-=.5}
    const vis=cards.filter(c=>c.vis);/* the card reader goes over each name, one letter at a time */if(!still)for(const c of vis){const at=(clock*7+c.n.length*5|0)%(c.n.length+16);if(at!=c.at){c.at=at;holes(c.q,c.n,at)}}if(vis.length){const n=Math.min(vis.length,3);for(let i=0;i<vis.length;i++){const c=vis[i];c.acc=still?0:(c.acc||0)+dt;const turn=((i-rr)%vis.length+vis.length)%vis.length<n;if(c.on||c.dirty||(turn&&!still)){card(c,c.acc);c.acc=0;c.dirty=0}}rr=(rr+n)%vis.length}}
   requestAnimationFrame(frame)}
  addEventListener('scroll',()=>{dirty=1},{passive:true});
