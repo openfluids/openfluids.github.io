@@ -13,7 +13,7 @@ addEventListener('hashchange',route);route();
 const R=(()=>{try{return makeRenderer()}catch(e){console.error(e);return null}})();
 /* the pictures take over when the scene cannot start, or fails later */
 const off=()=>document.body.classList.contains('no'),flat=()=>{if(off())return;document.body.classList.add('no');for(const c of cards){const im=new Image;im.src='img/'+c.n+'.jpg';im.alt='';im.className='o';im.style.cssText='object-fit:contain;mix-blend-mode:screen';c.o.replaceWith(im)}};
-$('stop').addEventListener('click',()=>{still=!still;dirty=1;$('stop').setAttribute('aria-pressed',still);$('stop').setAttribute('aria-label',still?'Play motion':'Pause motion')});
+$('stop').addEventListener('click',()=>{still=!still;dirty=1;if(!still)for(const c of cards)if(c.on)c.s=-1.7;$('stop').setAttribute('aria-pressed',still);$('stop').setAttribute('aria-label',still?'Play motion':'Pause motion')});
 const safe=f=>x=>{if(!off())try{f(x)}catch(e){console.error(e);flat()}};
 if(R)R.cv.addEventListener('webglcontextlost',flat);
 if(!R)flat();else Promise.race([Promise.all([document.fonts.load('600 40px Weft'),document.fonts.load('700 90px Sans')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(start).catch(e=>{console.error(e);flat()});
