@@ -1,6 +1,6 @@
 # openfluids
 
-> Open tools for fluid flows: state-of-the-art methods, ultra-modern low-memory code, for humans and agents.
+> Open tools for fluid flows. Modern methods in low-memory code, for humans and agents.
 
 ## Stability
 
@@ -23,10 +23,3 @@
 
 - [hpckit](https://github.com/openfluids/hpckit): Slurm runs from a local checkout
 - [quadros](https://github.com/openfluids/quadros): snapshots to frames and videos
-
-## Sites
-
-- [machine-made](https://machine-made.github.io/)
-- [openfluids](https://openfluids.github.io/)
-- [BoringQuantSystems](https://boringquantsystems.github.io/)
-- [type](https://machine-made.github.io/type/)

@@ -4,22 +4,19 @@
 
 `openfluids.github.io` is the openfluids website: an open, collaborative workshop for fluid flows.
 
-The page is built by the machine-made site generator
-([machine-made/machine-made.github.io](https://github.com/machine-made/machine-made.github.io)),
-the same code, look and tab row as every house. This repository holds the built site in `docs/`.
+The page is static: HTML, plain JavaScript with WebGL, two fonts and still images. It has no build step, and it loads
+nothing from another site. GitHub Pages serves `main`, folder `/docs`.
 
 ## Change the site
 
-The content lives in the generator repository, machine-made/machine-made.github.io: `houses/openfluids/site.json`,
-with its public list in `houses/openfluids/allow.json`. From a checkout of that repository, build the site into a
-checkout of this one and open a pull request here:
+- `docs/site.js`: the projects, their one-line descriptions and their links.
+- `docs/index.html`: the headline, the navigation and the styles.
+- `docs/hero.js`: the smoke rings. `docs/models.js`: the object on each project card.
+- `docs/page.js`: the page logic. `docs/gl.js`: the WebGL renderer.
+- `docs/llms.txt`: the same project list as plain text. Change it together with `docs/site.js`.
 
-```
-sh publish.sh openfluids "PATH_TO_THIS_CHECKOUT"
-```
-
-Do not edit `docs/` by hand. GitHub Pages serves `main`, folder `/docs`.
+To see the page locally, run `python3 -m http.server -d docs` and open `http://localhost:8000`.
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE). The fonts in `docs/fonts/` stay under the SIL Open Font License 1.1. See `docs/fonts/mm-sans-OFL.txt` and `docs/fonts/mm-weft-OFL.txt`.
+Apache-2.0. See [LICENSE](LICENSE). The fonts in `docs/fonts/` stay under the SIL Open Font License 1.1. See the `OFL.txt` files in that folder.
