@@ -1,0 +1,26 @@
+{
+  "about": "Every address the page may hold. Add a project here only when its repository is public.",
+  "links": [
+    "https://openfluids.github.io/",
+    "https://github.com/openfluids",
+    "https://github.com/openfluids/openfluids.github.io/blob/main/LICENSE",
+    "https://github.com/nekStab/nekStab",
+    "https://linstabpy.vercel.app/",
+    "https://openfluids.github.io/dynachaos/",
+    "https://openfluids.github.io/chaos-atlas/",
+    "https://github.com/openfluids/linstabpy",
+    "https://github.com/openfluids/dolfinx-rans",
+    "https://github.com/openfluids/openmodalpy",
+    "https://github.com/openfluids/fftkit",
+    "https://github.com/openfluids/dsgbr",
+    "https://github.com/openfluids/dynachaos",
+    "https://github.com/openfluids/chaos-atlas",
+    "https://github.com/openfluids/hpckit",
+    "https://github.com/openfluids/quadros"
+  ],
+  "plain": [
+    "http://www.w3.org/2000/svg",
+    "https://openfluids.github.io/og.jpg",
+    "https://github.com/openfluids/"
+  ]
+}

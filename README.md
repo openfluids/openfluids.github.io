@@ -17,6 +17,10 @@ nothing from another site. GitHub Pages serves `main`, folder `/docs`.
 
 To see the page locally, run `python3 -m http.server -d docs` and open `http://localhost:8000`.
 
+`mise run check` checks the links, pictures and fonts. `mise run browser` checks motion, pause and layout in Chromium;
+it needs the `playwright` package. Every address the page may hold is listed in `tests/links.json`.
+Set `SITE_WORDS` to the path of a JSON list of words to check that the page does not hold them.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE). The fonts in `docs/fonts/` stay under the SIL Open Font License 1.1. See the `OFL.txt` files in that folder.
