@@ -5,7 +5,8 @@ const L=JSON.parse(fs.readFileSync(path.join(__dirname,'links.json')));
 /* words that must not be on the page: a JSON list outside this repository, at the path in SITE_WORDS */
 const WF=process.env.SITE_WORDS;let W=null;
 if(WF){try{W=JSON.parse(fs.readFileSync(WF,'utf8'))}catch(e){A(false,`the word list cannot be read, so the word check did not run: ${e.message}`)}
- if(W&&!(Array.isArray(W)&&W.length)){A(false,'the word list is empty, so the word check did not run');W=null}}
+ if(!bad&&!(Array.isArray(W)&&W.length&&W.every(w=>typeof w=='string'&&w.trim()))){A(false,'the word list is not a list of words, so the word check did not run');W=null}
+ if(W)try{W=W.map(w=>new RegExp(w,'i'))}catch(e){A(false,`the word list holds a broken pattern, so the word check did not run: ${e.message}`);W=null}}
 const box=vm.createContext({});vm.runInContext(rd('site.js')+';this.SITE=SITE',box);const SITE=box.SITE;
 const html=rd('index.html'),nf=rd('404.html'),llms=rd('llms.txt'),projects=SITE.groups.flatMap(g=>g[1]);
 /* every project: a public repository from links.json, a 3D object, a picture, a line in llms.txt */
@@ -16,9 +17,9 @@ A(new Set(projects.map(p=>p[0])).size==projects.length,'a project is listed twic
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
 const text=walk(D).filter(f=>/\.(html|js|txt|svg)$/.test(f)&&!/OFL/.test(f));
 for(const f of text){const t=fs.readFileSync(f,'utf8');for(const m of t.matchAll(/https?:\/\/[^\s"'`)<>]+/g))A(L.links.includes(m[0])||L.plain.includes(m[0]),`${path.relative(D,f)}: ${m[0]} is not in tests/links.json`);
- for(const w of W||[])A(!new RegExp(w,'i').test(t),`${path.relative(D,f)}: holds a word that must not be there: ${w}`)}
+ for(const w of W||[])A(!w.test(t),`${path.relative(D,f)}: holds a word that must not be there: ${w.source}`)}
 /* files that the page loads exist, and come from this site */
-for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(([^)]+)\)/g)){const u=m[1]||m[2];if(/^https?:/.test(u)){A(!/<(script|img)[^>]*$/.test(t.slice(0,m.index)),`${f} loads ${u} from another site`);continue}A(fs.existsSync(path.join(D,u=='/'?'index.html':u)),`${f}: ${u} is missing`)}
+for(const[f,t]of[['index.html',html],['404.html',nf]])for(const m of t.matchAll(/(?:src|href)="([^"#]+)"|url\(["']?([^"')]+)["']?\)/g)){const u=m[1]||m[2];if(/^https?:/.test(u)){const tag=(t.slice(0,m.index).match(/<[^<>]*$/)||[''])[0];A(!m[2]&&(/^<a\s/.test(tag)||/^<link\s[^>]*rel="canonical"/.test(tag)),`${f} loads ${u} from another site`);continue}A(fs.existsSync(path.join(D,u=='/'?'index.html':u)),`${f}: ${u} is missing`)}
 for(const m of html.matchAll(/<img [^>]*>/g))A(/alt="[^"]+"/.test(m[0]),'a picture has no text for screen readers');
 for(const f of['title>','name="description"','rel="canonical"','property="og:image"'])A(html.includes(f),`index.html has no ${f}`);
 /* the demos live on their own page */

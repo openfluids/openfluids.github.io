@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const D=path.join(__dirname,'..','docs');
 const ty={'.html':'text/html','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain'},GL=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'];
 let bad=0;const A=(c,m)=>{console.log(c?'ok  ':'FAIL',m);if(!c)bad++};
-const s=http.createServer((q,r)=>{let f=path.join(D,q.url.split('?')[0]);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':ty[path.extname(f)]});fs.createReadStream(f).pipe(r)}).listen(0,async()=>{const u=`http://localhost:${s.address().port}/`;
+const s=http.createServer((q,r)=>{let f=path.join(D,q.url.split('?')[0]);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!f.startsWith(D+path.sep)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':ty[path.extname(f)]});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1',async()=>{const u=`http://127.0.0.1:${s.address().port}/`;
 const watch=(p,n)=>{p.on('pageerror',e=>A(0,`${n}: ${e.message}`));p.on('response',r=>r.status()>399&&A(0,`${n}: ${r.status()} ${r.url()}`));p.on('request',r=>!r.url().startsWith(u)&&!/^(data|blob):/.test(r.url())&&A(0,`${n}: asks another site for ${r.url()}`))};
 const over=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
 const b=await chromium.launch({args:GL});

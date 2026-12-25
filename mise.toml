@@ -2,7 +2,7 @@
 node = "26.14.0"
 
 [tasks.check]
-description = "Check the links, pictures, fonts and words of the page, and the syntax of every script"
+description = "Check the links, pictures and fonts of the page (and the words, when SITE_WORDS is set), and the syntax of every script"
 run = ["node tests/site.js", "for f in docs/*.js tests/*.js; do node --check \"$f\" || exit 1; done"]
 
 [tasks.browser]
