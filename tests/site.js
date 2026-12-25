@@ -1,6 +1,8 @@
 /* checks the files of the page: links, pictures, fonts, words. No network, no browser. */
 const fs=require('fs'),path=require('path'),vm=require('vm');const D=path.join(__dirname,'..','docs'),rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 let bad=0;const A=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+/* every script parses, on any system */
+for(const d of[D,__dirname])for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.js')))try{new vm.Script(fs.readFileSync(path.join(d,f),'utf8'),{filename:f})}catch(e){A(false,`${f} does not parse: ${e.message}`)}
 const L=JSON.parse(fs.readFileSync(path.join(__dirname,'links.json')));
 /* words that must not be on the page: a JSON list outside this repository, at the path in SITE_WORDS */
 const WF=process.env.SITE_WORDS;let W=null;
