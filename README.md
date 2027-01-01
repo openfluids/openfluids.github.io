@@ -4,22 +4,10 @@
 
 `openfluids.github.io` is the openfluids website: an open, collaborative workshop for fluid flows.
 
-The page is static: HTML, plain JavaScript with WebGL, two fonts and still images. It has no build step, and it loads
-nothing from another site. GitHub Pages serves `main`, folder `/docs`.
+The page is static: HTML, plain JavaScript with WebGL, fonts and still images. It loads nothing from another site.
 
-## Change the site
-
-- `docs/site.js`: the projects, their one-line descriptions and their links.
-- `docs/index.html`: the headline, the navigation and the styles.
-- `docs/hero.js`: the smoke rings. `docs/models.js`: the object on each project card.
-- `docs/page.js`: the page logic. `docs/gl.js`: the WebGL renderer.
-- `docs/llms.txt`: the same project list as plain text. Change it together with `docs/site.js`.
-
-To see the page locally, run `python3 -m http.server -d docs` and open `http://localhost:8000`.
-
-`mise run check` checks the links, pictures and fonts. `mise run browser` checks motion, pause and layout in Chromium;
-it needs the `playwright` package. Every address the page may hold is listed in `tests/links.json`.
-Set `SITE_WORDS` to the path of a JSON list of words (each one a regular expression) to check that the page does not hold them.
+These are the published files. They are copied here from another repository, so a change made here is overwritten by the
+next copy.
 
 ## Licence
 
